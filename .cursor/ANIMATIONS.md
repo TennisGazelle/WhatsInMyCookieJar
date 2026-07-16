@@ -15,7 +15,14 @@ Stagger matches the prototype `data-delay` values:
 | Intro | 0 | `text-swipe` | Hero paragraph (“Websites quietly learn…”) |
 | Quote | 3000 | `text-swipe` | Dynamic `blockquote.snapshot-quote` |
 | Snapshot card | 6000 | `card-swipe` | Browser snapshot table |
-| Cookie card | 9000 | `card-swipe` | “Open your cookie jar?” |
+| Exposure radar | 7500 | `card-swipe` | Exposure radar + score |
+| Connection card | 9000 | `card-swipe` | “Your connection, unmasked” |
+| Fingerprint card | 10500 | `card-swipe` | “Your browser fingerprint” |
+| Cookie card | 12000 | `card-swipe` | “Open your cookie jar?” |
+
+Delay constants live in [reveal.ts](../src/constants/reveal.ts) as
+`REVEAL_DELAY_*_MS`. The static [prototype-goal.html](../prototype-goal.html) is
+not kept in sync with the exposure-feature cards (React-only).
 
 On mount, `App` sets `--card-shadow-delay: 0ms` on `document.documentElement` (same as prototype).
 

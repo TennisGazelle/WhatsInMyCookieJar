@@ -14,10 +14,18 @@ main.tsx
   └── App.tsx
         ├── AnimatedSection (hero text + quote)
         ├── SnapshotCard
+        ├── ExposureRadar
+        ├── ConnectionCard
+        ├── FingerprintCard
         ├── CookieCtaCard
+        ├── SiteFooter
         ├── RejectCookieModal (mounted when open)
         └── CookieJarModal (mounted when open)
 ```
+
+The opt-in exposure features (radar, connection, fingerprint) are described in
+[FEATURES.md](FEATURES.md). `App` holds the shared `ExposureState` and raises each
+channel as the visitor consents to a reveal.
 
 | File | Responsibility |
 |------|----------------|
@@ -29,7 +37,11 @@ main.tsx
 | [src/components/SnapshotCard/SnapshotCard.tsx](../src/components/SnapshotCard/SnapshotCard.tsx) | Browser snapshot table + location CTA |
 | [src/components/CookieCtaCard/CookieCtaCard.tsx](../src/components/CookieCtaCard/CookieCtaCard.tsx) | Cookie jar CTA buttons |
 | [src/components/RejectCookieModal/RejectCookieModal.tsx](../src/components/RejectCookieModal/RejectCookieModal.tsx) | “No thanks” dialog |
-| [src/components/CookieJarModal/CookieJarModal.tsx](../src/components/CookieJarModal/CookieJarModal.tsx) | Reads and lists same-origin cookies on mount |
+| [src/components/CookieJarModal/CookieJarModal.tsx](../src/components/CookieJarModal/CookieJarModal.tsx) | Reads and lists same-origin cookies on mount; reports tracker count via `onCookiesRead` |
+| [src/components/SiteFooter/SiteFooter.tsx](../src/components/SiteFooter/SiteFooter.tsx) | Footer with credits/attribution |
+| [src/components/ExposureRadar/ExposureRadar.tsx](../src/components/ExposureRadar/ExposureRadar.tsx) | SVG radar + score; tweens as channels fill |
+| [src/components/ConnectionCard/ConnectionCard.tsx](../src/components/ConnectionCard/ConnectionCard.tsx) | Opt-in IP-intelligence reveal + signal-ring visual |
+| [src/components/FingerprintCard/FingerprintCard.tsx](../src/components/FingerprintCard/FingerprintCard.tsx) | Opt-in on-device fingerprint, entropy meter, generative whorl |
 
 ## Utils and types
 
@@ -37,9 +49,15 @@ main.tsx
 |------|----------------|
 | [src/utils/browserSnapshot.ts](../src/utils/browserSnapshot.ts) | UA/OS/device detection, geolocation, Nominatim |
 | [src/utils/cookies.ts](../src/utils/cookies.ts) | `readBrowserCookies()` via Cookie Store API + `document.cookie` |
+| [src/utils/connectionExposure.ts](../src/utils/connectionExposure.ts) | Free IP-intelligence lookup (`ipwho.is` → GeoJS) |
+| [src/utils/fingerprint.ts](../src/utils/fingerprint.ts) | On-device fingerprint signals, hash, entropy estimate |
+| [src/utils/exposureScore.ts](../src/utils/exposureScore.ts) | Per-channel + overall exposure scoring |
 | [src/constants/knownTrackers.ts](../src/constants/knownTrackers.ts) | Optional purpose/company enrichment (does not filter rows) |
+| [src/constants/exposure.ts](../src/constants/exposure.ts) | Exposure channels, entropy weights, IP endpoints, labels |
+| [src/constants/attribution.ts](../src/constants/attribution.ts) | Footer credit/attribution constants |
 | [src/types/snapshot.ts](../src/types/snapshot.ts) | `SnapshotState` |
 | [src/types/cookie.ts](../src/types/cookie.ts) | `BrowserCookie` |
+| [src/types/exposure.ts](../src/types/exposure.ts) | `ExposureState`, `ConnectionInfo`, `FingerprintResult` |
 
 ## State in App.tsx
 

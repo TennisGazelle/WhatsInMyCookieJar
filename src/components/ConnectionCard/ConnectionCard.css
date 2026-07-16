@@ -1,0 +1,124 @@
+.connection-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.connection-intro p {
+  margin: 0;
+  color: #57534e;
+}
+
+.connection-consent {
+  font-size: 0.85rem;
+  color: #6d6258;
+}
+
+.connection-consent code,
+.connection-source code {
+  background: rgba(146, 64, 14, 0.08);
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.4rem;
+  font-size: 0.85em;
+}
+
+.connection-error {
+  color: #92400e;
+  font-size: 0.9rem;
+}
+
+.connection-result {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.signal-stage {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signal-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 9999px;
+  border: 2px solid rgba(146, 64, 14, 0.5);
+  transform: translate(-50%, -50%) scale(0.2);
+  animation: signalPulse 3s ease-out infinite;
+}
+
+.signal-ring--1 {
+  width: 150px;
+  height: 150px;
+}
+
+.signal-ring--2 {
+  width: 150px;
+  height: 150px;
+  animation-delay: 1s;
+}
+
+.signal-ring--3 {
+  width: 150px;
+  height: 150px;
+  animation-delay: 2s;
+}
+
+.signal-core {
+  position: relative;
+  z-index: 1;
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  background: #92400e;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(146, 64, 14, 0.4);
+}
+
+.connection-source {
+  margin: 0.6rem 0 0;
+  font-size: 0.82rem;
+  color: #6d6258;
+}
+
+@keyframes signalPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.25);
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .connection-result {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-ring {
+    animation: none;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.35;
+  }
+}

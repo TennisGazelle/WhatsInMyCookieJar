@@ -16,8 +16,10 @@ Whenever you change code, update **all relevant documentation**. Do not leave do
 |-------------|--------|
 | Deploy, domain, prod vs prototype | [PRODUCTION.md](PRODUCTION.md) |
 | React structure, state, browser APIs | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| Exposure reveals (radar, connection, fingerprint) | [FEATURES.md](FEATURES.md) |
 | Reveal timing, CSS classes, motion | [ANIMATIONS.md](ANIMATIONS.md) |
 | GitHub Actions, build steps | [CICD.md](CICD.md) |
+| Skills submodule / `.agents` / `.claude` | [SKILLS.md](SKILLS.md) |
 | Conventions or hub layout | This file and [README.md](README.md) |
 
 Also update [../README.md](../README.md) when user-facing run/deploy instructions change.

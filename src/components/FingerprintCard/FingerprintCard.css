@@ -1,0 +1,148 @@
+.fingerprint-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.fingerprint-intro p {
+  margin: 0;
+  color: #57534e;
+}
+
+.fingerprint-consent {
+  font-size: 0.85rem;
+  color: #6d6258;
+}
+
+.fingerprint-hero {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.whorl-svg {
+  width: 180px;
+  height: 180px;
+  display: block;
+}
+
+.whorl-backdrop {
+  fill: rgba(214, 160, 106, 0.08);
+}
+
+.fingerprint-headline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.fingerprint-oneinn {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  color: #2f2924;
+  line-height: 1.1;
+}
+
+.fingerprint-sub {
+  color: #6d6258;
+  font-size: 0.95rem;
+}
+
+.fingerprint-meter {
+  margin-top: 0.5rem;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(146, 64, 14, 0.1);
+  overflow: hidden;
+}
+
+.fingerprint-meter-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #d6a06a, #92400e);
+  transition: width 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fingerprint-bits {
+  font-size: 0.85rem;
+  color: #57534e;
+  font-variant-numeric: tabular-nums;
+}
+
+.fingerprint-digest {
+  font-size: 0.78rem;
+  color: #9a8f83;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.02em;
+}
+
+.fingerprint-signals {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem 1.5rem;
+}
+
+.fingerprint-signal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.fingerprint-signal-label {
+  font-weight: 600;
+  color: #3e352f;
+  font-size: 0.9rem;
+}
+
+.fingerprint-signal-bits {
+  color: #92400e;
+  font-weight: 700;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fingerprint-signal-track {
+  margin: 0.3rem 0 0.25rem;
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(146, 64, 14, 0.1);
+  overflow: hidden;
+}
+
+.fingerprint-signal-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #d6a06a, #92400e);
+}
+
+.fingerprint-signal-value {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #6d6258;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .fingerprint-hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .fingerprint-headline {
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fingerprint-meter-fill {
+    transition: none;
+  }
+}

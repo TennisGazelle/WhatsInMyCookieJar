@@ -9,9 +9,10 @@ import { SoftButton } from '../SoftButton/SoftButton'
 
 type CookieJarModalProps = {
   onClose: () => void
+  onCookiesRead?: (trackerCount: number, total: number) => void
 }
 
-export function CookieJarModal({ onClose }: CookieJarModalProps) {
+export function CookieJarModal({ onClose, onCookiesRead }: CookieJarModalProps) {
   const [cookies, setCookies] = useState<BrowserCookie[] | null>(null)
 
   useEffect(() => {
@@ -37,6 +38,12 @@ export function CookieJarModal({ onClose }: CookieJarModalProps) {
         cookie.purpose !== TRACKER_LABEL_UNKNOWN || cookie.company !== TRACKER_LABEL_UNKNOWN,
     ).length
   }, [cookies])
+
+  useEffect(() => {
+    if (cookies) {
+      onCookiesRead?.(trackerMatchCount, cookies.length)
+    }
+  }, [cookies, trackerMatchCount, onCookiesRead])
 
   return (
     <Modal open onClose={onClose} ariaLabel="Cookie table" wide>

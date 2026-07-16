@@ -15,6 +15,11 @@ One-page demo: what a browser can infer before you click “Accept Cookies,” p
 | `prototype-goal.html` | Original static reference implementation |
 | `src/styles/reveal-animations.css` | Shared text/card reveal animations (copied to `styles/` on build for prototype) |
 | `.cursor/` | Hub/spoke documentation for agents |
+| `.agents/ai-skills` | [ai-skills](https://github.com/tennisgazelle/ai-skills) catalog (git submodule); wired to `.agents/skills` and `.claude/skills`. See [.cursor/SKILLS.md](.cursor/SKILLS.md). |
+
+The page's opt-in "exposure" reveals (radar, connection, fingerprint) are documented in [.cursor/FEATURES.md](.cursor/FEATURES.md).
+
+Clone with submodules: `git clone --recurse-submodules …` (or `git submodule update --init` after a plain clone).
 
 ## Run locally
 
